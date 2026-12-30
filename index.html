@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kristoffers øvelsesbank</title>
+<meta name="claude:search" content="Kristoffers øvelsesbank: periodeplan, kalender og økter for Storhamar G19, med 133 fotballøvelser (teknikk, ballbehandling, lite tid og rom, posesjon, situasjonsspill, skudd, forsvar, overganger), animerte tegninger og justerbar banestørrelse og antall.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="pre.js"></script>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="plan.css">
+<link rel="stylesheet" href="day.css">
+<link rel="stylesheet" href="lib.css">
+<link rel="stylesheet" href="detail.css">
+<link rel="stylesheet" href="custom.css">
+</head>
+<body>
+<!-- agent8:start header -->
+<a class="skip" id="skip" href="#vPlan">Hopp til innhold</a>
+<header><div class="hin">
+ <h1>Kristoffers <i>øvelsesbank</i></h1>
+ <span class="sync" id="sync" data-s="" title=""><i aria-hidden="true"></i><span>Laster …</span></span>
+ <button type="button" class="sun" id="tSun" aria-pressed="false" title="Lyst tema for sollys ute på banen"><span aria-hidden="true">☀</span><b>Sollys</b></button>
+ <nav class="tabs" aria-label="Hovedvisning">
+  <button type="button" id="tPlan" aria-pressed="true" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><b>Plan</b></button>
+  <button type="button" id="tLib" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5l4 3-1.5 4.5h-5L8 10.5z"/></svg><b>Øvelser</b> <span id="nLib"></span></button>
+ </nav>
+ <input id="q" type="search" placeholder="Søk: vending, rondo, 3 mot 2 …" aria-label="Søk i øvelser" hidden>
+</div></header>
+<!-- agent8:end header -->
+
+<main id="vPlan" tabindex="-1" aria-label="Plan">
+ <div class="plan">
+  <!-- agent2:start kalender -->
+  <section class="panel" id="calPanel" aria-label="Kalender">
+   <div class="calhead"><h2 id="mTitle" aria-live="polite"></h2><div class="calnav"><button class="btn s" type="button" id="prev" aria-label="Forrige måned">‹</button><button class="btn s" type="button" id="tdy">I dag</button><button class="btn s" type="button" id="next" aria-label="Neste måned">›</button></div><div class="seg" id="calMode" role="group" aria-label="Kalendervisning"><button type="button" data-cmode="mnd" aria-pressed="false">Måned</button><button type="button" data-cmode="uke" aria-pressed="false">Uke</button><button type="button" data-cmode="liste" aria-pressed="false">Liste</button></div></div>
+   <div class="calbar" id="calBar"></div>
+   <div id="grid" role="group" aria-label="Dager i måneden"></div>
+   <div id="calLegend" class="legend" aria-hidden="true"><span><i class="clg trening"></i>Planlagt trening</span><span><i class="clg trening tom"></i>Tom trening</span><span><i class="clg kamp"></i>Kamp</span><span><i class="clg mote"></i>Møte</span><span><i class="clg fri"></i>Fri</span><span><i class="clg inp"></i>I periode</span></div>
+   <div id="calAlt" hidden></div>
+   <div id="strip"></div>
+  </section>
+  <!-- agent2:end kalender -->
+  <!-- agent3:start dag -->
+  <section class="panel" id="day" aria-label="Valgt dag"></section>
+  <!-- agent3:end dag -->
+ </div>
+ <!-- agent2:start perioder -->
+ <section class="panel periods" id="periodPanel" aria-label="Perioder">
+  <div class="phead"><div><h2>Perioder i sesongen</h2><p class="note">Klikk på en periode for å se den i kalenderen.</p></div><div class="pbtns"><button class="btn s" type="button" id="psug">Bruk forslag</button><button class="btn s" type="button" id="padd">+ Ny periode</button></div></div>
+  <div id="plist"></div>
+ </section>
+ <!-- agent2:end perioder -->
+</main>
+
+<main id="vLib" tabindex="-1" aria-label="Øvelser" hidden><div id="libHome">
+ <div class="lib" id="libBox">
+  <!-- agent4:start liste -->
+  <div class="lcol">
+   <button type="button" class="btn s cnew" id="cNew">+ Lag egen øvelse</button>
+   <div id="cats" class="cats" role="group" aria-label="Tema"></div>
+   <div class="ltools"><div id="count" role="status"></div><button type="button" class="ftog" id="fTog" aria-expanded="false" aria-controls="fil">Filter<b id="fNum"></b></button><select id="fSort" aria-label="Sortering"></select><button type="button" class="fview" id="fView" aria-pressed="false" aria-label="Vis som rutenett med store tegninger">▦</button></div>
+   <div class="fil" id="fil"><select id="fPh" aria-label="Fase"></select><select id="fLv" aria-label="Nivå"></select><select id="fN" aria-label="Antall spillere"></select><select id="fDur" aria-label="Varighet"></select><select id="fInt" aria-label="Intensitet"></select><button type="button" class="fvid" id="fVid" aria-pressed="false">▶ Har video</button></div>
+   <div class="fact" id="fAct" hidden></div>
+   <div id="list" aria-label="Øvelser"></div>
+  </div>
+  <!-- agent4:end liste -->
+  <!-- agent5:start detalj -->
+  <section class="det" id="det" aria-live="polite"></section>
+  <!-- agent5:end detalj -->
+ </div>
+</div></main>
+
+<!-- agent3:start velger -->
+<div class="pick" id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pickTitle">
+ <div class="pickin">
+  <div class="pickh"><div class="grow"><h2 id="pickTitle"></h2><small id="pickInfo"></small></div><input id="q2" type="search" placeholder="Søk i øvelser" aria-label="Søk i øvelser"><button class="btn y" type="button" id="pickDone">Ferdig</button></div>
+  <div id="pickCart" class="pcart" aria-live="polite"></div>
+  <div id="pickBody"></div>
+ </div>
+</div>
+<!-- agent3:end velger -->
+
+<script src="legacy.js"></script>
+<script src="drills2.js"></script>
+<script src="drills3.js"></script>
+<script src="drills4.js"></script>
+<script src="theme.js"></script>
+<script src="core.js"></script>
+<script src="engine.js"></script>
+<script src="lib.js"></script>
+<script src="detail.js"></script>
+<script src="plan.js"></script>
+<script src="day.js"></script>
+<script src="custom.js"></script>
+<script src="boot.js"></script>
+</body>
+</html>

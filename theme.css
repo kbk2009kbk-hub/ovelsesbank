@@ -1,0 +1,103 @@
+/* theme.css – farger (:root), typografi, knapper, skjema. Eier: agent 1. Andre css-filer skal bare bruke variablene herfra.
+   Palett: dyp, nøytral navy (Storhamar-blått nedtonet) + én gull aksent, brukt sparsomt (primærknapp, valgt, i dag).
+   Klubbrødt brukes bare for kamp/fare. Alt annet er gråtoner i navy. */
+:root{
+ color-scheme:dark;
+ /* flater (mørkest → lysest) */
+ --bg:#0c1420;   /* side-bakgrunn */
+ --p1:#131d2c;   /* paneler */
+ --p2:#1a2638;   /* kort, knapper, hover */
+ --p3:#22304a;   /* aktiv/hover på p2 */
+ --ln:#2e3d56;   /* skillelinjer og kanter */
+ --ln2:#43557a;  /* sterkere kant (hover, input-fokus uten aksent) */
+ /* tekst */
+ --tx:#e8edf4;   /* hovedtekst  (15.7:1 på bg) */
+ --mu:#9ba8bb;   /* dempet tekst (≥5.4:1 på alle flater) */
+ /* aksent */
+ --ac:#efc23a;   /* gull – eneste aksent */
+ --ac-h:#f6d160; /* hover på aksent */
+ --ac-tx:#161208;/* tekst på aksent (11:1) */
+ --ac-soft:rgba(239,194,58,.10); /* svak gul bakgrunn (valgt rad, merke) */
+ --acd:#3a3317;  /* (eldre) mørk gull */
+ /* status */
+ --ok:#5bb58a;
+ --warn:#e3a548;
+ --danger:#e0605a;
+ --red:#e0605a;  /* klubbrødt, lysnet for mørk bakgrunn */
+ --blue:#5b8fe0; /* klubbblått – reserve, bruk sjelden (f.eks. info) */
+ /* økttyper */
+ --trening:var(--ac);
+ --kamp:var(--red);
+ --mote:#5aa9e6;
+ --fri:#64738a;
+ /* diverse */
+ --pitch:#2c5a42; /* samme som THEME.pitch – bakgrunn bak banetegninger */
+ --overlay:rgba(6,10,18,.78);
+ --shadow:0 1px 2px rgba(0,0,0,.25),0 8px 24px rgba(0,0,0,.22);
+ --r:12px;
+ --r-s:8px;
+ --focus:0 0 0 2px var(--bg),0 0 0 4px var(--ac);
+}
+*{box-sizing:border-box}html,body{margin:0}
+html{scrollbar-color:var(--ln2) var(--bg)}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--ac);color:var(--ac-tx)}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;margin:0;letter-spacing:.01em;line-height:1.15;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+/* skjema */
+input,select,textarea{background:var(--bg);border:1px solid var(--ln);border-radius:var(--r-s);padding:8px 10px;min-height:38px;width:100%;transition:border-color .15s,box-shadow .15s}
+input:hover,select:hover,textarea:hover{border-color:var(--ln2)}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac-soft);outline:none}
+input::placeholder,textarea::placeholder{color:var(--mu);opacity:.75}
+select{cursor:pointer}
+option{background:var(--p1);color:var(--tx)}
+input[type=number]{-moz-appearance:textfield}input::-webkit-inner-spin-button{display:none}
+input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{opacity:.6;cursor:pointer}
+html input[type=checkbox],html input[type=radio]{-webkit-appearance:none;appearance:none;flex:none;width:18px;height:18px;min-height:0;padding:0;margin:0;border:1.5px solid var(--ln2);border-radius:5px;background:var(--bg);display:inline-grid;place-content:center;cursor:pointer;vertical-align:-3px}
+html input[type=radio]{border-radius:50%}
+html input[type=checkbox]:hover,html input[type=radio]:hover{border-color:var(--mu)}
+html input[type=checkbox]:checked{background:var(--ac);border-color:var(--ac)}
+html input[type=checkbox]:checked::after{content:'';width:5px;height:9px;border:solid var(--ac-tx);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+html input[type=radio]:checked{border-color:var(--ac);border-width:2px}
+html input[type=radio]:checked::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--ac)}
+html input[type=checkbox]:focus,html input[type=radio]:focus{box-shadow:none}
+html input[type=checkbox]:focus-visible,html input[type=radio]:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+label{display:block;font-size:12px;font-weight:500;color:var(--mu);margin:10px 0 4px;letter-spacing:.01em}
+[hidden]{display:none!important}
+/* knapper: .btn (nøytral) · .btn.y (primær, gul) · .btn.s (liten) · .btn.g (spøkelse) · .btn.d (fare) · .lnk (lenke) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--p2);border:1px solid var(--ln);border-radius:var(--r-s);padding:9px 14px;font-weight:600;min-height:40px;white-space:nowrap;color:var(--tx);transition:background .15s,border-color .15s,color .15s}
+.btn:hover{background:var(--p3);border-color:var(--ln2)}
+.btn:active{transform:translateY(1px)}
+.btn.y{background:var(--ac);color:var(--ac-tx);border-color:var(--ac)}
+.btn.y:hover{background:var(--ac-h);border-color:var(--ac-h)}
+.btn.g{background:transparent;border-color:transparent;color:var(--mu)}
+.btn.g:hover{background:var(--p2);color:var(--tx)}
+.btn.d{background:transparent;color:var(--danger);border-color:var(--ln)}
+.btn.d:hover{border-color:var(--danger);background:rgba(224,96,90,.1)}
+.btn.s{padding:6px 12px;min-height:36px;font-size:14px}
+.btn:disabled,.btn[aria-disabled=true]{opacity:.5;cursor:default;transform:none}
+.btn:disabled:hover{background:var(--p2);border-color:var(--ln)}
+.btn.y:disabled,.btn.y[aria-disabled=true]{opacity:1;background:var(--p2);border-color:var(--ln);color:var(--ok)} /* «Lagt til ✓»-tilstand: rolig, ikke gjørmete gul */
+.btn.y:disabled:hover{background:var(--p2);border-color:var(--ln)}
+.lnk{background:none;border:0;color:var(--mu);padding:6px 4px;text-decoration:underline;text-decoration-color:var(--ln2);text-underline-offset:3px;font-size:14px}
+.lnk:hover{color:var(--tx);text-decoration-color:currentColor}
+.empty,.note{color:var(--mu);font-size:14px}
+.note{font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Lyst tema / sollysmodus: settes med <html data-theme="lys"> (bryter i UI lages av agent 8). Mørkt er standard.
+   Gull er for svak på hvitt, så aksenten blir klubbblå her. */
+:root[data-theme=lys]{color-scheme:light;--bg:#eef1f5;--p1:#ffffff;--p2:#f3f5f8;--p3:#e4e9f0;--ln:#d2d9e3;--ln2:#a9b4c4;--tx:#0e1828;--mu:#4d596b;--ac:#1f4fa8;--ac-h:#2a5cbd;--ac-tx:#ffffff;--ac-soft:rgba(31,79,168,.10);--acd:#dbe5f7;--ok:#1d7a4c;--warn:#9a5b00;--danger:#b3261e;--red:#b3261e;--blue:#1f4fa8;--fri:#8792a3;--overlay:rgba(14,24,40,.45);--shadow:0 1px 2px rgba(14,24,40,.08),0 8px 24px rgba(14,24,40,.10)}
+/* «Øk kontrast» på telefonen (nyttig i sterkt sollys): lysere dempet tekst og tydeligere kanter */
+@media (prefers-contrast:more){:root{--mu:#c3ccd9;--ln:#4a5c7c;--ln2:#6a7da0;--p1:#111a28}}
+/* utskrift av vanlig side (Ctrl+P): lys palett, svart tekst, ingen skygger. Eget øktark (#printSheet) styres i day.css. */
+@media print{
+ :root{color-scheme:light;--bg:#fff;--p1:#fff;--p2:#f2f4f7;--p3:#e7ebf0;--ln:#c4cbd6;--ln2:#98a3b3;--tx:#111;--mu:#4b5565;--ac:#8a6300;--ac-h:#8a6300;--ac-tx:#fff;--ac-soft:rgba(138,99,0,.12);--ok:#1f7a4d;--warn:#9a5b00;--danger:#b3261e;--red:#b3261e;--fri:#6b7686;--overlay:transparent;--shadow:none}
+ body{background:#fff;color:#111}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .btn,.lnk{display:none}
+ input::placeholder,textarea::placeholder{color:transparent}
+ input,select,textarea{border-color:var(--ln);box-shadow:none}
+}

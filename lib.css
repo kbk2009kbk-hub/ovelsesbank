@@ -1,0 +1,116 @@
+/* lib.css – øvelsesliste, tema, filter og søk. Eier: agent 4. Bare variabler fra theme.css. */
+.lib{display:grid;grid-template-columns:minmax(320px,400px) minmax(0,1fr);gap:20px;align-items:start}
+.lcol{position:sticky;top:76px;display:flex;flex-direction:column;max-height:calc(100vh - 96px);min-width:0}
+
+/* tema: én rad som scrolles sidelengs */
+.cats,.ltools,.fil,.fact{flex:none}
+.cats{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:2px 2px 6px;margin:0 -2px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+  mask-image:linear-gradient(90deg,var(--tx) calc(100% - 28px),transparent);-webkit-mask-image:linear-gradient(90deg,var(--tx) calc(100% - 28px),transparent)}
+.cats::-webkit-scrollbar{height:4px}.cats::-webkit-scrollbar-thumb{background:var(--ln);border-radius:2px}
+.cats button{flex:none;scroll-snap-align:start;background:var(--p1);border:1px solid var(--ln);border-radius:var(--r-s);padding:4px 10px;font-size:13px;font-weight:500;color:var(--mu);min-height:34px;white-space:nowrap}
+.cats button:hover{color:var(--tx);border-color:var(--ln2);background:var(--p3)}
+.cats button span{margin-left:6px;font-size:12px;opacity:.75;font-variant-numeric:tabular-nums}
+.cats button[aria-pressed=true]{color:var(--tx);background:var(--ac-soft);border-color:var(--ac);font-weight:600}
+.cats button[aria-pressed=true] span{opacity:.8}
+.cats button:last-child{margin-right:24px}
+
+/* verktøylinje: antall, filter, sortering */
+.ltools{display:flex;align-items:center;gap:6px;margin:4px 0 6px}
+#count{font-size:13px;color:var(--mu);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#count b{color:var(--tx);font-weight:600}
+#count .pk{color:var(--ok);font-weight:600}
+.ftog{display:inline-flex;align-items:center;gap:6px;background:var(--p1);border:1px solid var(--ln);border-radius:8px;padding:4px 10px;min-height:34px;font-size:13px;font-weight:600;flex:none}
+.ftog::after{content:'▾';font-size:11px;color:var(--mu);transition:transform .15s}
+.ftog[aria-expanded=true]::after{transform:rotate(180deg)}
+.ftog b{background:var(--ac);color:var(--ac-tx);border-radius:999px;font-size:11px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 5px}
+.ftog b:empty{display:none}
+#fSort{width:auto;flex:none;min-height:34px;padding:4px 8px;font-size:13px;max-width:52%}
+.fil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 6px;padding:8px;background:var(--p1);border:1px solid var(--ln);border-radius:var(--r)}
+.fil select{font-size:13px;padding:5px 8px;min-height:34px;grid-column:span 2}
+.fil #fPh{grid-column:span 3}.fil #fLv{grid-column:span 3}
+.fil select.on{border-color:var(--ac);color:var(--tx)}
+
+/* aktive filter */
+.fact{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:0 0 6px}
+.fchip{display:inline-flex;align-items:center;gap:6px;background:var(--p2);border:1px solid var(--ln);border-radius:999px;padding:2px 6px 2px 10px;font-size:12.5px;min-height:28px;max-width:100%}
+.fchip i{font-style:normal;color:var(--mu);font-size:15px;line-height:1;width:18px;height:18px;display:grid;place-items:center;border-radius:50%}
+.fchip:hover{border-color:var(--ln2)}.fchip:hover i{color:var(--tx);background:var(--ln)}
+.fall{font-size:12.5px;padding:4px 6px}
+
+/* liste */
+#list{overflow:auto;padding-right:4px;flex:1;min-height:0;overscroll-behavior:contain}
+.grp+.grp{margin-top:6px}
+.gh{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:6px;width:100%;background:var(--bg);border:0;border-bottom:1px solid var(--ln);padding:8px 4px 6px;text-align:left;
+  font:600 12.5px/1.2 Barlow,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mu)}
+button.gh:hover{color:var(--tx)}
+.gh .ar{font-size:10px;transition:transform .15s;width:12px}
+.gh[aria-expanded=false] .ar{transform:rotate(-90deg)}
+.gh .gn{margin-left:auto;font-variant-numeric:tabular-nums;letter-spacing:0;font-weight:500}
+.gh.flat{cursor:default}
+
+.li{position:relative;display:flex;align-items:center;border-bottom:1px solid color-mix(in srgb,var(--ln) 55%,transparent)}
+.row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;flex:1;min-width:0;background:none;border:0;border-radius:8px;padding:6px;text-align:left;align-items:center}
+.row:hover{background:var(--p3)}
+.row[aria-current=true]{background:var(--ac-soft);box-shadow:inset 3px 0 0 var(--ac)}
+.row .th{position:relative;width:76px;height:54px;display:block;border-radius:6px;overflow:hidden;background:var(--pitch);container-type:size;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tx) 10%,transparent)}
+.row .th svg{width:100%;height:100%;display:block}
+/* stående bane roteres til liggende, så alle miniatyrer får lik ramme */
+.row .th.rot svg{position:absolute;left:50%;top:50%;width:100cqh;height:100cqw;transform:translate(-50%,-50%) rotate(-90deg)}
+.row .tx{min-width:0;display:block}
+.row .nm{display:block;font-weight:600;font-size:14.5px;line-height:1.25;color:var(--tx)}
+.row .mt,.row .tg{display:block;font-size:12.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
+.row .mt b{color:var(--tx);font-weight:500}
+.row .tg{font-size:11.5px;opacity:.85}
+.row .mod{font-style:normal;color:var(--ac);font-size:11.5px}
+.row mark{background:color-mix(in srgb,var(--ac) 30%,transparent);color:inherit;border-radius:2px;padding:0 1px}
+
+/* hurtig-legg-til i velgeren */
+.qadd{flex:none;width:36px;height:36px;margin:0 4px 0 2px;border-radius:50%;border:1px solid var(--ln);background:var(--p1);font-size:20px;line-height:1;font-weight:600;display:grid;place-items:center;color:var(--tx)}
+button.qadd:hover{background:var(--p3);border-color:var(--ln2)}
+.qadd.done{background:color-mix(in srgb,var(--ok) 18%,transparent);border-color:var(--ok);color:var(--ok);font-size:16px;cursor:default}
+.li.in .row{box-shadow:inset 3px 0 0 var(--ok)}
+.li.in .row[aria-current=true]{box-shadow:inset 3px 0 0 var(--ac)}
+
+.lempty{padding:24px 8px;text-align:center}.lempty p{margin:0 0 10px}
+
+@media (max-width:900px){
+ .lib{grid-template-columns:1fr}
+ .lcol{position:static;max-height:none}
+ #list{overflow:visible;padding-right:0}
+ .gh{position:static}
+ #pickBody .gh{position:sticky}
+ .row{padding:8px 4px}
+ .qadd{width:40px;height:40px}
+}
+@media (max-width:560px){
+ #count .cw{display:none}
+ .fil{grid-template-columns:1fr 1fr}
+ .fil select,.fil #fPh,.fil #fLv{grid-column:auto}
+ .fil #fPh{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){.ftog::after,.gh .ar{transition:none}}
+/* «Har video»-bryter i filterpanelet */
+.fvid{grid-column:span 2;background:var(--bg);border:1px solid var(--ln);border-radius:8px;min-height:34px;font-size:13px;color:var(--mu);padding:4px 8px;text-align:left}
+.fvid:hover{border-color:var(--ln2);color:var(--tx)}
+.fvid[aria-pressed=true]{border-color:var(--ac);color:var(--tx);background:var(--ac-soft)}
+@media (max-width:560px){.fvid{grid-column:auto}}
+
+/* liste/rutenett-bryter */
+.fview{flex:none;width:34px;min-height:34px;background:var(--p1);border:1px solid var(--ln);border-radius:8px;font-size:16px;line-height:1;color:var(--tx);display:grid;place-items:center;padding:0}
+.fview:hover{border-color:var(--ln2);background:var(--p3)}
+.fview[aria-pressed=true]{border-color:var(--ac);background:var(--ac-soft)}
+
+/* rutenett: store kort med tegning (samme markup som lista) */
+#list.grid .grp{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;align-items:stretch}
+#list.grid .grp+.grp{margin-top:12px}
+#list.grid .gh{grid-column:1/-1}
+#list.grid .li{flex-direction:column;align-items:stretch;border:1px solid var(--ln);border-radius:var(--r);background:var(--p1);overflow:hidden}
+#list.grid .row{grid-template-columns:minmax(0,1fr);gap:6px;padding:6px 6px 8px;align-items:start;align-content:start;height:100%;border-radius:0}
+#list.grid .row .th{width:100%;height:auto;aspect-ratio:3/2;border-radius:6px}
+#list.grid .row .nm{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#list.grid .row .tg{display:none}
+#list.grid .row[aria-current=true]{box-shadow:inset 0 3px 0 var(--ac)}
+#list.grid .li.in{border-color:var(--ok)}
+#list.grid .li.in .row,#list.grid .li.in .row[aria-current=true]{box-shadow:none}
+#list.grid .qadd{position:absolute;top:10px;right:10px;margin:0;box-shadow:var(--shadow)}
+@media (max-width:420px){#list.grid .grp{grid-template-columns:1fr 1fr;gap:6px}#list.grid .row .mt{white-space:normal}}

@@ -64,3 +64,6 @@ main:focus{outline:none}
  header,.tabs,#q,.sync,.sun,.skip{display:none!important}
  body{padding-bottom:0!important}
 }
+.spl{text-decoration:none}
+@media (max-width:700px){.sync>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.sync{padding:0;width:32px;height:32px;justify-content:center}.hin{gap:8px}}
+@media (max-width:360px){.sun{width:34px;min-height:34px}.sync{width:24px;height:24px}.hin{gap:4px}header h1{font-size:17px}}

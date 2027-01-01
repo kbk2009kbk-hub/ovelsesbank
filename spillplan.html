@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vår spillplan</title>
+<style>
+:root{--bg:#0c1420;--p1:#131d2c;--p2:#1a2638;--ln:#2e3d56;--tx:#e8edf4;--mu:#9ba8bb;--ac:#efc23a;--red:#e0605a;--ok:#4fbf85;--pitch:#2a5a40;--stripe:#2f6347}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:32px 20px 60px}
+main{max-width:980px;margin:0 auto}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;letter-spacing:.01em;line-height:1.1;text-wrap:balance}
+header{text-align:center;margin-bottom:34px}
+.kick{color:var(--ac);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(40px,7vw,64px);margin:6px 0 14px}
+.idea{font-size:clamp(19px,2.6vw,24px);max-width:720px;margin:0 auto;color:var(--tx)}
+.idea b{color:var(--ac)}
+h2{font-size:28px;margin:44px 0 14px;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:1px;background:var(--ln)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:20px}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ac);color:#161208;font-weight:800;margin-bottom:10px}
+.card h3{font-size:25px;margin-bottom:6px}
+.card p{color:var(--mu);margin-bottom:10px}
+.card ul{padding-left:18px}.card li{margin:3px 0}
+.pitchrow{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;align-items:start}
+.pitch{background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:14px}
+.pitch svg{display:block;width:100%;height:auto}
+.cap{color:var(--mu);font-size:14px;margin-top:8px;text-align:center}
+.ph{display:grid;gap:10px}
+.phase{background:var(--p1);border:1px solid var(--ln);border-left:4px solid var(--ac);border-radius:12px;padding:12px 16px}
+.phase.f{border-left-color:var(--red)}.phase.o{border-left-color:var(--ok)}
+.phase h3{font-size:21px;margin-bottom:4px}
+.phase p{margin:2px 0;color:var(--tx)}.phase p b{display:inline-block;min-width:34px;color:var(--ac)}
+.phase.f p b{color:var(--red)}.phase.o p b{color:var(--ok)}
+.rule{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:center}
+.rule div{background:var(--p2);border-radius:14px;padding:22px 12px}
+.rule strong{display:block;font-family:"Barlow Condensed",system-ui,sans-serif;font-size:40px;color:var(--ac);line-height:1}
+.rule span{color:var(--mu)}
+.train{columns:2;column-gap:28px;padding-left:20px}.train li{margin:0 0 8px;break-inside:avoid}
+.vals{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}.vals span{background:var(--p2);border:1px solid var(--ln);border-radius:99px;padding:5px 14px;font-weight:600}
+blockquote{margin:16px auto 0;max-width:660px;color:var(--mu);font-style:italic}
+.choice{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.choice div{background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:14px}.choice b{display:block;color:var(--ac);font-size:18px}.choice span{color:var(--mu);font-size:14.5px}
+.ask{margin-top:12px;text-align:center;color:var(--tx)}.ask i{color:var(--ac);font-style:normal;font-weight:600}
+.struct{color:var(--mu);font-size:14.5px;margin-top:10px}
+.love{margin-top:14px;background:linear-gradient(90deg,rgba(239,194,58,.16),rgba(239,194,58,.04));border:1px solid var(--ac);border-radius:14px;padding:18px 22px;display:flex;gap:16px;align-items:center}
+.love strong{font-family:"Barlow Condensed",system-ui,sans-serif;font-size:30px;color:var(--ac);line-height:1.05;white-space:nowrap}
+.love p{margin:0}
+@media (max-width:760px){.love{flex-direction:column;align-items:flex-start;gap:6px}.love strong{white-space:normal}}
+.back{display:inline-block;margin-bottom:18px;color:var(--ac);text-decoration:none;font-weight:600}.back:hover{text-decoration:underline}
+@media print{.back{display:none}}
+footer{margin-top:46px;text-align:center;color:var(--mu);font-size:14px}
+@media (max-width:760px){.choice{grid-template-columns:1fr 1fr}.three,.pitchrow,.rule{grid-template-columns:1fr}.train{columns:1}body{padding:22px 14px 40px}}
+@media print{
+ :root{--bg:#fff;--p1:#fff;--p2:#f3f4f6;--ln:#c9ced6;--tx:#111;--mu:#444;--ac:#8a6300;--red:#b3283d;--ok:#1f7a4d}
+ body{padding:0;font-size:12.5px}h1{font-size:40px}h2{font-size:21px;margin:20px 0 8px}.card,.phase,.pitch,.rule div{break-inside:avoid}
+ .num{color:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="index.html">← Til øvelsesbanken</a>
+<header>
+ <div class="kick">Storhamar G19-2 · Vår spillplan</div>
+ <h1>Modige og trygge med lite tid og rom</h1>
+ <p class="idea">Vi spiller <b>modig, offensiv fotball</b> med mye ball. Vi trives når det er trangt, fordi vi alltid er i bevegelse, og fordi <b>mange beveger seg samtidig</b>.</p>
+ <div class="vals" aria-label="Verdier"><span>Fotballglede</span><span>Intensitet</span><span>Mot</span><span>Samarbeid</span><span>Utvikling</span></div>
+ <blockquote>«Dette er et lag som spiller offensiv og modig fotball. De jobber hardt for hverandre, har høy intensitet og har det gøy sammen.»</blockquote>
+</header>
+
+<h2>Dette står vi for</h2>
+<section class="three">
+ <article class="card"><span class="num">1</span><h3>Lite tid og rom</h3>
+  <p>Vi trener der det er trangt, så kampen føles enkel.</p>
+  <ul><li>Se deg rundt før ballen kommer</li><li>Første touch bort fra press</li><li>Tør å ta imot under press når vi har løsninger rundt oss</li></ul></article>
+ <article class="card"><span class="num">2</span><h3>Flere bevegelser</h3>
+  <p>Ingen står og venter. Min bevegelse lager rom for en medspiller.</p>
+  <ul><li>Gå vekk for å komme til</li><li>Spill og gå: ny bevegelse etter hver pasning</li><li>Ballfører skal alltid ha støtte bak, foran og i mellomrom</li></ul></article>
+ <article class="card"><span class="num">3</span><h3>Mange samtidig</h3>
+  <p>Én bevegelse kan forsvaret dekke, men ikke tre.</p>
+  <ul><li>En i dybden</li><li>En mellom linjene</li><li>En i bredden</li></ul></article>
+</section>
+<section class="love">
+ <strong>Vi elsker feil</strong>
+ <p>Det er feilene vi lærer av. Den som tør å prøve noe vanskelig under press, kommer til å feile, og det er akkurat det vi vil se. En feil er ikke spillerens problem, men noe vi lærer av sammen.</p>
+</section>
+
+<h2>Slik ser det ut</h2>
+<section class="pitchrow">
+ <figure class="pitch">
+  <svg viewBox="0 0 400 560" role="img" aria-label="4-3-3 med ball: venstreback høyt i bredden, høyreback inn i en treer bak, og 9, 10 og 7 løper samtidig">
+   <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#efc23a"/></marker>
+    <marker id="w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f2f5f0"/></marker></defs>
+   <rect width="400" height="560" rx="10" fill="#2a5a40"/>
+   <g fill="#2f6347"><rect y="0" width="400" height="56"/><rect y="112" width="400" height="56"/><rect y="224" width="400" height="56"/><rect y="336" width="400" height="56"/><rect y="448" width="400" height="56"/></g>
+   <g fill="none" stroke="#f2f5f0" stroke-width="2" opacity=".85"><rect x="16" y="16" width="368" height="528"/><line x1="16" y1="280" x2="384" y2="280"/><circle cx="200" cy="280" r="46"/><rect x="100" y="16" width="200" height="80"/><rect x="100" y="464" width="200" height="80"/><rect x="160" y="8" width="80" height="8" fill="#f2f5f0"/><rect x="160" y="544" width="80" height="8" fill="#f2f5f0"/></g>
+   <rect x="120" y="170" width="160" height="66" rx="6" fill="#efc23a" opacity=".12" stroke="#efc23a" stroke-dasharray="6 5"/>
+   <text x="200" y="186" text-anchor="middle" fill="#efc23a" font-size="11.5" font-weight="700">MELLOMROM</text>
+   <path d="M120 432 Q200 455 290 425" fill="none" stroke="#f2f5f0" stroke-width="1.5" stroke-dasharray="3 5" opacity=".7"/>
+   <text x="300" y="403" text-anchor="middle" fill="#f2f5f0" font-size="11" opacity=".85">fem bak ballen</text>
+   <g stroke-width="3" fill="none">
+    <path d="M200 132 C 204 100, 208 78, 212 56" stroke="#efc23a" stroke-dasharray="7 6" marker-end="url(#a)"/>
+    <path d="M250 292 C 246 268, 236 246, 226 226" stroke="#efc23a" stroke-dasharray="7 6" marker-end="url(#a)"/>
+    <path d="M345 170 C 340 140, 320 112, 290 92" stroke="#efc23a" stroke-dasharray="7 6" marker-end="url(#a)"/>
+    <path d="M150 322 L 236 304" stroke="#f2f5f0" marker-end="url(#w)"/>
+   </g>
+   <g fill="#efc23a" stroke="#0c1420" stroke-width="2">
+    <circle cx="200" cy="510" r="14" fill="#a98be8"/>
+    <circle cx="42" cy="232" r="14"/><circle cx="130" cy="425" r="14"/><circle cx="210" cy="438" r="14"/><circle cx="288" cy="420" r="14"/>
+    <circle cx="200" cy="372" r="14"/><circle cx="140" cy="322" r="14"/><circle cx="250" cy="292" r="14"/>
+    <circle cx="105" cy="200" r="14"/><circle cx="200" cy="132" r="14"/><circle cx="345" cy="170" r="14"/>
+   </g>
+   <g fill="#161208" font-size="13" font-weight="800" text-anchor="middle"><text x="200" y="515">1</text><text x="42" y="237">3</text><text x="130" y="430">5</text><text x="210" y="443">4</text><text x="288" y="425">2</text><text x="200" y="377">6</text><text x="140" y="327">8</text><text x="250" y="297">10</text><text x="105" y="205">11</text><text x="200" y="137">9</text><text x="345" y="175">7</text></g>
+   <circle cx="150" cy="334" r="5" fill="#fff" stroke="#0c1420" stroke-width="1.5"/>
+   <g font-size="11.5" fill="#f2f5f0" font-weight="600"><text x="218" y="72">dybde</text><text x="262" y="262">mellomrom</text><text x="300" y="132" text-anchor="end">inn i boksen</text><text x="42" y="262" text-anchor="middle">bredde</text></g>
+  </svg>
+  <p class="cap">Med ball 4-3-3: én back gir bredde, den andre trekker inn. Når 8 spiller, løper tre <b>samtidig</b>.</p>
+  <p class="struct">Uten ball faller vi til en kompakt <b>4-1-4-1</b> og beskytter sentrum.</p>
+ </figure>
+ <div class="ph">
+  <div class="phase"><h3>Med ball</h3>
+   <p><b>A1</b> Spill ut bakfra. Keeper er ekstra spiller. Er alt stengt, går vi direkte på spissen.</p>
+   <p><b>A2</b> Finn 10 og 8 i mellomrom. Kant inn, back utenpå. Vend spillet når de flytter seg.</p>
+   <p><b>A3</b> 2–4 spillere i boksen. Innlegg, cutback og avslutning.</p></div>
+  <div class="phase f"><h3>Uten ball</h3>
+   <p><b>F1</b> Press på signal: dårlig touch, løs pasning, pasning bakover, ball mot sidelinjen, feilvendt spiller.</p>
+   <p><b>F2</b> Steng sentrum, kompakt 4-1-4-1. Styr dem mot kanten.</p>
+   <p><b>F3</b> Forsvar boksen og vinn andreballen.</p></div>
+  <div class="phase o"><h3>Overganger</h3>
+   <p><b>Vinn</b> Kan vi angripe raskt? Ja: angrip med tempo. Nei: behold ballen.</p>
+   <p><b>Tap</b> De nærmeste presser, de neste sikrer, resten organiserer.</p></div>
+ </div>
+</section>
+
+<h2>Spillerne tar valgene</h2>
+<section class="choice">
+ <div><b>Valget</b><span>Hva kan jeg gjøre?</span></div>
+ <div><b>Hvorfor</b><span>Hva får vi ut av det?</span></div>
+ <div><b>Hvorfor ikke</b><span>Når er det feil eller for risikabelt?</span></div>
+ <div><b>Hva skjer</b><span>For oss og for motstanderen etterpå</span></div>
+</section>
+<p class="ask">Treneren spør først: <i>Hva så du?</i> · <i>Hvilke alternativer hadde du?</i> · <i>Hva skjedde?</i></p>
+
+<h2>Spillerens huskeregel</h2>
+<section class="rule">
+ <div><strong>SE</strong><span>før ballen kommer</span></div>
+ <div><strong>FLYTT</strong><span>etter hver pasning</span></div>
+ <div><strong>SAMMEN</strong><span>flere bevegelser samtidig</span></div>
+</section>
+
+<h2>Slik trener vi det</h2>
+<ul class="train">
+ <li><b>Kampnært:</b> situasjoner fra kamp, med motspill og retning, ikke isolerte ferdigheter.</li>
+ <li><b>Små baner og få touch</b> i rondo og posisjonsspill, så det alltid er lite tid.</li>
+ <li><b>Høy intensitet</b>, fysisk og mentalt, gjennom hele økta.</li>
+ <li><b>Tidsgrenser:</b> avslutt innen 10 sekunder, og vinn ballen tilbake med én gang.</li>
+ <li><b>Poeng for bevegelse:</b> et mål teller dobbelt når tre løper samtidig.</li>
+ <li><b>Vi elsker feil:</b> vi roser den som prøver, og spør hva vi lærte.</li>
+</ul>
+
+<footer>Øvelser til hvert punkt finnes i øvelsesbanken: temaene «Lite tid og rom», «Teknikk og ballbehandling» og «Posesjon».<br>Hele filosofien står i dokumentet «Fotballfilosofi».</footer>
+</main>
+</body>
+</html>
